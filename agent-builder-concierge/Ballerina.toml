@@ -4,3 +4,6 @@ name = "travel_concierge"
 version = "0.1.0"
 distribution = "2201.14.0"
 title = "Travel Concierge"
+
+[build-options]
+observabilityIncluded = true

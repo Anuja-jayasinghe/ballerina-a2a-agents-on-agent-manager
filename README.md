@@ -37,3 +37,4 @@ Every agent built for testing the Ballerina A2A work is kept here, so the histor
 | 2026-12-01 | `scenario-agent/` | Release test of `ballerina/a2a` 1.0.0 and `ai` 1.18.0: other frameworks' A2A clients calling a Ballerina agent, and the agent deployed on Agent Manager |
 | 2026-12-01 | `tests/gateway-check/` | Checks the deployed scenario agent through the Agent Manager gateway with the released a2a and ai |
 | 2026-12-01 | `agent-builder-concierge/` | Agent built in the Agent Builder app (merged `agent-builder`), calling remote agents over A2A and exposed as an A2A server |
+| 2026-12-01 | `tests/python-client/` | Python a2a-sdk 1.x client calling the concierge's A2A server (made with Add Trigger -> A2A) |

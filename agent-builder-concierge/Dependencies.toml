@@ -26,6 +26,9 @@ dependencies = [
 	{org = "ballerina", name = "uuid"},
 	{org = "ballerinai", name = "observe"}
 ]
+modules = [
+	{org = "ballerina", packageName = "a2a", moduleName = "a2a"}
+]
 
 [[package]]
 org = "ballerina"
@@ -364,6 +367,9 @@ dependencies = [
 	{org = "ballerina", name = "observe"},
 	{org = "ballerina", name = "task"}
 ]
+modules = [
+	{org = "ballerina", packageName = "otel", moduleName = "otel"}
+]
 
 [[package]]
 org = "ballerina"
@@ -419,14 +425,20 @@ dependencies = [
 	{org = "ballerina", name = "jballerina.java"},
 	{org = "ballerina", name = "observe"}
 ]
+modules = [
+	{org = "ballerinai", packageName = "observe", moduleName = "observe"}
+]
 
 [[package]]
 org = "demo"
 name = "travel_concierge"
 version = "0.1.0"
 dependencies = [
+	{org = "ballerina", name = "a2a"},
 	{org = "ballerina", name = "ai"},
-	{org = "ballerina", name = "http"}
+	{org = "ballerina", name = "http"},
+	{org = "ballerina", name = "otel"},
+	{org = "ballerinai", name = "observe"}
 ]
 modules = [
 	{org = "demo", packageName = "travel_concierge", moduleName = "travel_concierge"}
