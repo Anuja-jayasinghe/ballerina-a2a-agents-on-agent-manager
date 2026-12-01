@@ -36,8 +36,9 @@ isolated service class RecorderService {
         }
         string? authorization = request.hasHeader("Authorization") ? check request.getHeader("Authorization") : ();
         lock {
+            // `auth` says whether a credential came, not what it was: the agent checks it.
             wireLog.push({method: request.method, path: request.rawPath, body: logged.clone(),
-                authorization: authorization is string ? authorization.substring(0, int:min(12, authorization.length())) : ()});
+                auth: authorization is string ? "present" : "none"});
         }
         if body.length() > 0 {
             request.setBinaryPayload(body, request.getContentType());
