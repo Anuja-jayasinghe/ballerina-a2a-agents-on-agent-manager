@@ -126,15 +126,16 @@ isolated function longTask(a2a:TaskUpdater updater, int seconds, boolean reportP
 isolated function agentMessage(string text) returns a2a:Message =>
     {messageId: uuid:createType4AsString(), role: a2a:ROLE_AGENT, parts: [{text}]};
 
+// The first text part is the request; later parts can be context a client adds, such as ADK's transcript of the
+// conversation so far, and are not part of the trigger.
 isolated function textOf(a2a:Message message) returns string {
-    string text = "";
     foreach a2a:Part part in message.parts {
         string? t = part?.text;
         if t is string {
-            text += t;
+            return t;
         }
     }
-    return text;
+    return "";
 }
 
 function init() returns error? {
