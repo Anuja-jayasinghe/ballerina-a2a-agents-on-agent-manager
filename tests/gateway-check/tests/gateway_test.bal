@@ -96,13 +96,13 @@ function testFailuresAndQuestionsReachTheModelAsErrors() returns error? {
     test:assertTrue(asked is error && asked.message().includes("which one?"), asked is error ? asked.message() : asked);
 }
 
+// The gateway serves the card to anyone, as A2A expects of a public card, and refuses every call without a valid key.
+// The card it serves declares no security scheme, so a client only learns that a key is needed from the 401.
 @test:Config {}
-function testAMissingOrWrongKeyIsRefusedByTheGateway() {
-    ai:A2aToolKit|error noKey = toolkit({});
-    test:assertTrue(noKey is error, "the card fetch is refused without a key");
-    if noKey is error {
-        test:assertTrue(noKey.message().includes("401"), noKey.message());
+function testAMissingOrWrongKeyIsRefusedByTheGateway() returns error? {
+    foreach map<string> headers in [{}, {"X-API-Key": "not-the-key"}] {
+        ai:A2aToolKit kit = check toolkit(headers);
+        string|error reply = ask(kit, "echo hi");
+        test:assertTrue(reply is error && reply.message().includes("401"), reply is error ? reply.message() : reply);
     }
-    ai:A2aToolKit|error wrongKey = toolkit({"X-API-Key": "not-the-key"});
-    test:assertTrue(wrongKey is error, "the card fetch is refused with a wrong key");
 }
