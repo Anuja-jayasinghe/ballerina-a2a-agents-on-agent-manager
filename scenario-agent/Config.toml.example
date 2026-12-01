@@ -1,0 +1,8 @@
+# Copy to Config.toml for a local run. On Agent Manager, set these as environment configuration instead.
+port = 9090
+recorder = false
+# A secret to require a bearer JWT signed with it (HS256, issuer "scenario-tests"); empty means no auth.
+jwtSecret = ""
+agentName = "Scenario Agent"
+# The address the card gives callers, when it differs from where the agent listens (a gateway, the recorder).
+publicUrl = ""

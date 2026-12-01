@@ -8,6 +8,7 @@ The Agent Manager gateway does the authentication, so the listeners have none.
 | Agent | Path | What it does |
 |---|---|---|
 | Weather Agent | `weather/` | Scripted forecasts for a few cities; asks which city when none is named. No model. |
+| Scenario Agent | `scenario-agent/` | Scripted test agent on `ballerina/a2a` 1.0.0: questions, failures, streaming, long tasks (`sleep <n>`, `progress <n>`), optional bearer-JWT auth, and an optional request recorder. No model. |
 | Trip Planner Agent | `trip-planner/` | Claude-backed day-trip planner; asks which city when none is named. Needs `ANTHROPIC_API_KEY`. |
 
 Both build with their `Dockerfile` (Ballerina 2201.14; the platform's Ballerina buildpack supports 2201.13 only).
@@ -25,3 +26,12 @@ final ai:A2aToolKit weather = check new ("<invoke-url>", headers = {"X-API-Key":
 ```
 
 Not supported here: JSON-RPC under `/rpc` (`ballerina/a2a` 0.8.0 has no JSON-RPC listener).
+
+## Timeline
+
+Every agent built for testing the Ballerina A2A work is kept here, so the history shows what was tested when.
+
+| Date | Agent | Why |
+|---|---|---|
+| 2026-11-23 | `weather/`, `trip-planner/` | First agents on Agent Manager, on `ballerina/a2a` 0.8.0 |
+| 2026-12-01 | `scenario-agent/` | Release test of `ballerina/a2a` 1.0.0 and `ai` 1.18.0: other frameworks' A2A clients calling a Ballerina agent, and the agent deployed on Agent Manager |
